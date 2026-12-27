@@ -1,0 +1,26 @@
+O que é um emulador
+
+Um emulador é um programa que se comporta como outra máquina. Ele guarda em
+variáveis tudo o que a máquina teria em circuitos:
+
+    pub struct Chip8 {
+        memoria: [u8; 4096],
+        pc: u16,
+    }
+
+E repete, sem parar, três passos: buscar a próxima instrução, entender o que
+ela pede e fazer. É só isso que um processador faz, inclusive o do seu
+computador.
+
+Os programas começam em 0x200, que é 512, porque os primeiros 512 bytes eram
+usados pelo próprio CHIP-8. Os jogos contam com isso, então o emulador
+respeita.
+
+Repare em como esta parte usa o que você já fez: o Box do exercício 27, o
+endereço de uma lista do 32 e a mensagem de pânico do 36.
+
+O 0x no começo de um número diz que ele está em hexadecimal, em que cada
+algarismo vai de 0 a F. Dois algarismos são exatamente um byte.
+
+Onde se erra: devolver o endereço do Chip8, e não o do campo memoria. Os
+dois são parecidos, mas entre eles pode haver outros campos.

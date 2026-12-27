@@ -1,0 +1,28 @@
+Os quatro tipos de número
+
+O WebAssembly tem só quatro tipos de número:
+
+    i32    ;; inteiro de 32 bits, até uns 2 bilhões
+    i64    ;; inteiro de 64 bits, bem maior
+    f32    ;; com vírgula, de 32 bits
+    f64    ;; com vírgula, de 64 bits
+
+O i vem de "integer", inteiro. O f vem de "float", o ponto que flutua.
+
+O f64 é igual ao número comum do JavaScript, então ele passa de um lado para
+o outro sem perder nada. O i32 também passa bem. O i64 é o diferente: no
+JavaScript ele vira um BigInt, escrito com n no fim, como 5n.
+
+Os tipos nunca se misturam sozinhos. Para somar um i32 com um f64, você
+converte antes, com uma instrução feita para isso:
+
+    local.get $idade           ;; um i32
+    f64.convert_i32_s          ;; agora é um f64
+    f64.const 0.5
+    f64.add
+
+Não existe tipo para texto, lista ou objeto. Tudo isso é feito com números e
+com a memória, que aparece no exercício 11.
+
+Onde se erra: escrever f64.const 1,8. A vírgula não existe no WAT; o que
+separa as casas decimais é o ponto.

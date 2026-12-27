@@ -1,0 +1,7 @@
+Com i32.load, as letras b, a, n e a viram um número só, bem grande. Ele
+nunca é igual ao de uma letra.
+~
+É preciso trocar uma instrução só, logo depois do primeiro
+local.get $endereco.
+~
+Troque i32.load por i32.load8_u.

@@ -1,0 +1,6 @@
+É um objeto dentro de outro: o de fora tem js, e o de dentro tem avisar.
+~
+A função pode ser uma seta: (quantos) => console.log("faltam", quantos)
+~
+No lugar do TODO: js: { avisar: (quantos) => console.log("faltam", quantos)
+},

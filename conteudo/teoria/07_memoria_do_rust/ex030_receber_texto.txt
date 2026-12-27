@@ -1,0 +1,24 @@
+O caminho de ida
+
+Mandar um texto tem três passos:
+
+    // 1. o Rust separa um espaço e diz onde é
+    const inicio = modulo.reservar(letras.length);
+    // 2. o JavaScript escreve nele
+    new Uint8Array(modulo.memory.buffer).set(letras, inicio);
+    // 3. o Rust lê
+    modulo.vogais(inicio, letras.length);
+
+Por que pedir o espaço, em vez de escrever em qualquer lugar? Porque a
+memória tem dono. O Rust guarda ali as variáveis e as listas dele, e
+escrever por cima estragaria tudo sem nenhum aviso.
+
+O from_raw_parts é unsafe porque o Rust não tem como conferir. Você promete
+que o endereço é válido e que há mesmo aquela quantidade de bytes.
+
+O Box::into_raw entrega o endereço e avisa ao Rust para não apagar o espaço
+no fim da função. Em um programa que fica aberto muito tempo, faltaria uma
+função para soltá-lo depois, como no exercício 28.
+
+Onde se erra: tirar o into_raw. O espaço seria apagado no fim de reservar, e
+o JavaScript escreveria em um lugar que já não é dele.

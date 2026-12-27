@@ -1,0 +1,26 @@
+Quem cria também solta
+
+O JavaScript tem um coletor de lixo: o que ninguém mais usa some sozinho. O
+Rust não tem, e o coletor do JavaScript não enxerga a memória do módulo.
+Para ele, o endereço é só um número.
+
+A combinação é simples: para cada função que entrega um Box, existe outra
+que o recebe de volta.
+
+    const foto = modulo.abrir();
+    try {
+      modulo.girar(foto);
+    } finally {
+      modulo.soltar(foto);
+    }
+
+A função soltar parece vazia, mas não é. O Rust escreve a limpeza por você
+no fim dela: apaga a lista de dentro e depois o Foto. Aperte b para ver.
+
+A memória de um módulo só cresce. O espaço solto é usado de novo pelo
+próximo Box, mas não volta para o computador enquanto a página estiver
+aberta.
+
+Onde se erra: usar o endereço depois de soltar. O número continua lá, na
+variável do JavaScript, mas aponta para um lugar que já pode ter outra
+coisa.

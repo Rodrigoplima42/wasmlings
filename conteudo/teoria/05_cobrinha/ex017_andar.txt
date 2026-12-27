@@ -1,0 +1,21 @@
+O estado e o passo
+
+Quase todo jogo é feito de duas coisas: o estado, que é tudo o que precisa
+ser lembrado, e o passo, que muda o estado um pouquinho.
+
+    estado:   onde está a cabeça, para onde vai, o tabuleiro
+    passo:    andar uma casa
+
+O jogo que você vê é o passo repetido várias vezes por segundo, com um
+desenho depois de cada um. O teclado não move nada: ele só muda a direção, e
+o próximo passo usa a nova.
+
+Guardar a direção como dois números evita quatro casos diferentes. A mesma
+soma serve para os quatro lados, porque somar -1 é voltar.
+
+Olhe a função virar. Ela recusa a direção contrária à atual, porque a cobra
+bateria no próprio pescoço. A conta é curta: 1 com -1 dá zero, e só na
+direção contrária as duas somas dão zero.
+
+Onde se erra: usar local.get em $x. Dentro de $casa existe um parâmetro com
+o mesmo nome, mas ele só vale lá.

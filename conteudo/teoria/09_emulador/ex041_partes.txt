@@ -1,0 +1,26 @@
+Cortar um número em pedaços
+
+Os quatro algarismos de uma instrução estão grudados em um número só. Duas
+operações os separam:
+
+    0x6A2F >> 8          // 0x006A   empurra dois algarismos para fora
+    0x006A & 0x000F      // 0x000A   apaga tudo, menos o último
+
+O & compara bit a bit e só deixa passar onde o outro lado tem 1. O 0xF são
+quatro bits 1, ou seja, um algarismo inteiro.
+
+O match usa três das partes ao mesmo tempo. O _ quer dizer "qualquer um", e
+o .. quer dizer "o resto não importa":
+
+    match (tipo, n, nn) {
+        (0x6, ..) => ...,       // só o primeiro algarismo decide
+        (0x8, 0x0, _) => ...,   // o primeiro e o último
+
+É assim que um processador de verdade trabalha. Nos circuitos dele há uma
+parte só para isso, chamada decodificador.
+
+Uma instrução desconhecida causa um pânico com o número dela. Assim, quando
+faltar uma, você descobre qual é.
+
+Onde se erra: esquecer o & depois de empurrar. O x de 0x6A2F seria 0x6A, e
+não existe registrador com esse número.

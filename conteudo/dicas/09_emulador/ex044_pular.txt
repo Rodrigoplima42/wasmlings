@@ -1,0 +1,7 @@
+A 1NNN só troca o pc: (0x1, ..) => self.pc = nnn,
+~
+A 3XNN é (0x3, ..) => self.pular_se(self.v[x] == nn), e a 4XNN é igual, com
+!= no lugar de ==
+~
+A 5XY0 e a 9XY0 comparam dois registradores e têm 0 no fim, então começam
+com (0x5, 0x0, _) e (0x9, 0x0, _).

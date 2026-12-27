@@ -1,0 +1,7 @@
+Por enquanto bytes é uma lista vazia, e por isso não há vogal nenhuma.
+Troque o &[] pela lista de verdade.
+~
+A função from_raw_parts recebe onde a lista começa e quantos itens tem. Os
+dois já são parâmetros de vogais.
+~
+let bytes = unsafe { std::slice::from_raw_parts(inicio, tamanho) };

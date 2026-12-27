@@ -1,0 +1,22 @@
+Um número que conta o tempo
+
+O jeito mais direto de guardar uma cobra é uma lista com todas as partes, em
+que se põe na frente e se tira de trás. Funciona, mas dá trabalho sem listas
+prontas.
+
+Aqui o próprio tabuleiro guarda tudo. Uma cobra de tamanho 4, indo para a
+direita, é assim:
+
+    antes:    0 1 2 3 4 0
+    menos 1:  0 0 1 2 3 0
+    cabeça:   0 0 1 2 3 4
+
+A cobra andou, o rabo sumiu, e ninguém precisou saber onde o rabo estava.
+Para ela crescer, basta pular a parte do meio uma vez.
+
+O custo é passar pelo tabuleiro inteiro a cada passo. Parece muito, mas são
+umas 200 casas, e o WebAssembly faz isso em bem menos de um milésimo de
+segundo. Muitas vezes o jeito mais simples já é rápido o bastante.
+
+Onde se erra: diminuir sem olhar antes. Um byte que vale 0 menos 1 vira 255,
+e o tabuleiro inteiro se enche de cobra.

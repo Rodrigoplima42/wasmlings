@@ -1,0 +1,11 @@
+As duas partes têm a mesma forma: uma condição, um if, i32.const 0, return e
+end. Só a condição muda.
+~
+Na parede, são duas comparações juntas com i32.or: $x com $largura e $y com
+$altura, as duas com i32.ge_u.
+~
+No corpo, a condição é só o byte da casa: local.get $nova e i32.load8_u.
+Se não for zero, bateu.
+~
+Parede: global.get $x, global.get $largura, i32.ge_u, global.get $y,
+global.get $altura, i32.ge_u, i32.or, if, i32.const 0, return, end.

@@ -1,0 +1,7 @@
+São três tipos para trocar na primeira linha da função: o de a, o de b e o
+do resultado.
+~
+Depois da troca, o Rust vai reclamar da divisão: ele não divide um f64 por
+um inteiro. O 2 também precisa ter vírgula.
+~
+A conta fica (a + b) / 2.0

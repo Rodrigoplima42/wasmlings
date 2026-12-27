@@ -1,0 +1,20 @@
+Sorte vem de fora
+
+Um computador só faz contas, e a mesma conta dá sempre o mesmo resultado. A
+sorte precisa vir de algum lugar, e um módulo WebAssembly não tem de onde
+tirar. Por isso ele pede:
+
+    (import "js" "sortear" (func $sortear (param i32) (result i32)))
+
+No navegador, quem responde é o Math.random. Neste teste, é uma lista já
+combinada. O módulo não sabe a diferença, e isso é ótimo para testar: o jogo
+fica igual todas as vezes.
+
+A função $nova_comida sorteia uma casa e tenta de novo enquanto ela estiver
+ocupada. Repare que o loop não tem condição para parar, só para voltar.
+
+A nova comida só é sorteada no fim do passo, depois de a cabeça ser marcada.
+Se fosse antes, ela poderia cair bem na casa em que a cabeça vai entrar.
+
+Onde se erra: fazer a cobra crescer e envelhecer no mesmo passo. O tamanho
+aumenta, mas o rabo anda do mesmo jeito, e abre-se um buraco no corpo.

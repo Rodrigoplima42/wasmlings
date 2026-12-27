@@ -1,0 +1,6 @@
+A posição 1 precisa virar o endereço 4, e a posição 2, o endereço 8. Que
+conta faz isso?
+~
+Multiplique a posição por 4, que é quantos bytes cada número ocupa.
+~
+Depois de local.get $posicao, ponha i32.const 4 e i32.mul.

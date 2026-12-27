@@ -1,0 +1,23 @@
+Um endereço e um tamanho
+
+É assim que uma lista viaja entre o JavaScript e o WebAssembly. Ninguém
+manda a lista: mandam-se dois números, onde ela começa e quantos itens tem.
+
+A memória exportada aparece no JavaScript como um bloco de bytes, o buffer.
+Para enxergá-lo como números, põe-se uma "janela" em cima:
+
+    const bytes = new Uint8Array(modulo.memoria.buffer);
+    const inteiros = new Int32Array(modulo.memoria.buffer);
+
+    inteiros[0] = 1000;
+    console.log(bytes[0], bytes[1]); // 232 3
+
+As duas janelas mostram a mesma memória. Não há cópia: o que um lado
+escreve, o outro lê na hora. É por isso que o WebAssembly é rápido com
+fotos, sons e listas grandes.
+
+O endereço conta bytes, e a posição na Int32Array conta números. O item 2 da
+janela de inteiros está no endereço 8.
+
+Onde se erra: somar 1 ao endereço, como se faria com uma posição de lista. O
+próximo i32 está 4 bytes adiante.

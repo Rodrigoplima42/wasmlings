@@ -1,0 +1,5 @@
+A função devolve um número. Uma comparação com === devolve true ou false.
+~
+Compare o que modulo.par devolve com 1.
+~
+A linha fica: return modulo.par(numero) === 1;

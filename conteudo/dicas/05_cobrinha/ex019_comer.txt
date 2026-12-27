@@ -1,0 +1,7 @@
+O call $envelhecer que já está lá não sai: ele passa para dentro do else.
+~
+A condição é uma comparação de igualdade: $nova, que é local, com $comida,
+que é global.
+~
+local.get $nova, global.get $comida, i32.eq, if, as quatro linhas que somam
+1 a $tamanho, else, call $envelhecer, end.

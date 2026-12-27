@@ -1,0 +1,24 @@
+O pânico por dentro
+
+Fora do WebAssembly, um pânico mostra a mensagem e encerra o programa. Aqui
+ele faz isso:
+
+    // 1. chama a função guardada pelo set_hook, se houver uma
+    // 2. executa a instrução unreachable, que derruba a chamada
+
+Sem o passo 1, só sobra o passo 2, e o erro no JavaScript é sempre igual,
+seja qual for o motivo.
+
+A função passada ao set_hook é uma closure, dentro de um Box porque o Rust
+não sabe de antemão o tamanho dela. O panico que ela recebe traz a mensagem
+e o lugar do código em que aconteceu.
+
+Basta chamar preparar uma vez, logo depois de carregar o módulo. Em projetos
+com wasm-bindgen, o pacote console_error_panic_hook faz isto: é uma das
+primeiras coisas que se instala.
+
+O texto existe só durante a chamada de avisar. Como o JavaScript o copia na
+hora, com o TextDecoder, não há problema.
+
+Onde se erra: passar o endereço do String, com &texto. O que interessa é
+onde estão as letras, e isso quem diz é o as_ptr.

@@ -1,0 +1,7 @@
+São duas contas iguais, uma para $x e outra para $y. Todas essas variáveis
+são globais, então as instruções são global.get e global.set.
+~
+Para a coluna: leia $x, leia $dx, some e guarde em $x.
+~
+global.get $x, global.get $dx, i32.add, global.set $x. Depois, o mesmo com
+$y e $dy.

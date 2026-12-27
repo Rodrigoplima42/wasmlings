@@ -1,0 +1,7 @@
+São duas chamadas de método no parâmetro texto, uma em cada função. Os nomes
+estão na explicação.
+~
+Sem ponto e vírgula no fim, a última linha de uma função é o que ela
+devolve.
+~
+Em inicio: texto.as_ptr(). Em tamanho: texto.len().

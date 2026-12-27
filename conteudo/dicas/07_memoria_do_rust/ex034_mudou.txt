@@ -1,0 +1,8 @@
+Os números continuam na memória do módulo, no mesmo endereço. O que ficou
+velho foi só a janela que o JavaScript usava para vê-los.
+~
+Você pode trocar const por let e dar um valor novo a memoria, ou criar outra
+variável.
+~
+Antes do console.log: memoria = new Uint8Array(modulo.memory.buffer);
+com let na criação lá em cima.

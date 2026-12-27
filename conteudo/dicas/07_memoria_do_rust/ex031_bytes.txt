@@ -1,0 +1,5 @@
+A variável letras já tem os bytes do texto. O tamanho dela é o que importa.
+~
+O erro aparece em dois lugares: ao reservar o espaço e ao chamar contar.
+~
+Troque texto.length por letras.length nas duas linhas.

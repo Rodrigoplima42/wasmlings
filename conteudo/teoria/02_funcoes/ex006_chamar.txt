@@ -1,0 +1,28 @@
+Funções de dentro e de fora
+
+Um módulo pode ter funções que o JavaScript nunca vê. Elas têm um nome com
+$, que só vale aqui dentro, e não têm export:
+
+    (func $dobro (param $n i32) (result i32)
+      local.get $n
+      i32.const 2
+      i32.mul
+    )
+
+    (func (export "quadruplo") (param $n i32) (result i32)
+      local.get $n     ;; pilha: 5
+      call $dobro      ;; pilha: 10
+      call $dobro      ;; pilha: 20
+    )
+
+Repare que o resultado de um call já é o parâmetro do seguinte. A pilha liga
+uma função na outra sem precisar de variável.
+
+Uma função pode ter os dois nomes, um para dentro e outro para fora:
+
+    (func $soma (export "soma") ...)
+
+A ordem no arquivo não importa: dá para chamar uma função que só aparece
+mais abaixo.
+
+Onde se erra: chamar pelo nome do export. O call só conhece o nome com $.

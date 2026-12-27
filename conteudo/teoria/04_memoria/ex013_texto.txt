@@ -1,0 +1,23 @@
+Letras são números
+
+Cada letra tem um número. O a é 97, o b é 98 e assim por diante; o A é 65 e
+o espaço é 32. É esse número que fica na memória.
+
+    (data (i32.const 0) "oi")
+
+    ;; endereço:   0    1
+    ;; letra:      o    i
+    ;; byte:       111  105
+
+O texto não diz onde acaba. Quem usa precisa saber o tamanho, e por isso o
+laço conta até o fim.
+
+Letras com acento ocupam dois bytes, e um emoji ocupa quatro. Esse jeito de
+escrever se chama UTF-8. "ação" tem 4 letras e 6 bytes.
+
+O nome i32.load8_u se lê por partes: lê 8 bits, ou seja, um byte, e devolve
+um i32. O _u diz que o byte vai de 0 a 255, sem negativos. Para escrever um
+byte existe o i32.store8.
+
+Onde se erra: guardar um byte com i32.store. Ele escreve 4 de uma vez e
+apaga as três letras seguintes.

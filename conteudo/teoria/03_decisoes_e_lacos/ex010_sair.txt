@@ -1,0 +1,28 @@
+Um block em volta de um loop
+
+O par block e loop é o while do WebAssembly:
+
+    block $fim
+      loop $volta
+        ;; a condição de parada
+        br_if $fim       ;; sai de tudo
+
+        ;; o trabalho
+
+        br $volta        ;; mais uma vez
+      end
+    end
+
+A conferência vem antes do trabalho, então o laço pode não rodar nenhuma
+vez. É o que acontece aqui com o número 1.
+
+Os nomes ajudam, mas no .wasm eles viram uma contagem: quantos blocos para
+fora. O mais de dentro é o 0. Um if também conta como um bloco. Aperte b e
+procure os br para ver.
+
+A brincadeira com os números se chama conjectura de Collatz. Já testaram uma
+quantidade enorme de números, e todos chegaram a 1. Ninguém conseguiu provar
+que isso vale para todos.
+
+Onde se erra: trocar os dois. Pular para $volta quando era para sair repete
+para sempre, e pular para $fim quando era para voltar acaba na primeira.

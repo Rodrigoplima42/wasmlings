@@ -1,0 +1,8 @@
+O i32.store8 precisa de duas coisas na pilha: o endereço, que vem primeiro,
+e o valor. Então comece pondo o endereço.
+~
+Você vai usar $endereco duas vezes: a primeira fica esperando pelo store, a
+segunda é gasta pelo load.
+~
+A ordem é: local.get $endereco, local.get $endereco, i32.load8_u,
+i32.const 32, i32.sub e i32.store8.

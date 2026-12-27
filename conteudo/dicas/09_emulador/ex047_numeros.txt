@@ -1,0 +1,9 @@
+Cada desenho tem 5 bytes, e o do 0 está no endereço 0. Então o do algarismo
+3 está no 15. Que conta é essa?
+~
+O I é um u16, e VX é um u8. Converta com u16::from antes de multiplicar.
+~
+(0xF, _, 0x29) => self.i = u16::from(self.v[x]) * 5,
+~
+Na FX33, comece com let i = usize::from(self.i); e guarde em
+self.memoria[i], [i + 1] e [i + 2] as três contas da explicação.

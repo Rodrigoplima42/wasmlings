@@ -1,0 +1,30 @@
+Comparar e decidir
+
+Não existe um tipo para verdadeiro e falso. Uma comparação devolve um i32: 1
+quando é verdade e 0 quando não é.
+
+    i32.eq      ;; igual
+    i32.ne      ;; diferente
+    i32.lt_s    ;; menor
+    i32.gt_s    ;; maior
+    i32.le_s    ;; menor ou igual
+    i32.ge_s    ;; maior ou igual
+    i32.eqz     ;; é zero? usa um valor só
+
+O _s vem de "signed", com sinal: os números podem ser negativos. O _u, de
+"unsigned", trata os mesmos bits como um número sempre positivo. Com ele, -1
+vira o maior de todos.
+
+O if aceita qualquer número, não só 0 e 1. E pode não devolver nada:
+
+    local.get $vidas
+    i32.eqz
+    if
+      call $perdeu
+    end
+
+Quando devolve algo, o else é obrigatório. Sem ele, faltaria um valor na
+pilha nos casos em que a condição é falsa.
+
+Onde se erra: esquecer o end. O erro só aparece mais abaixo, no parêntese
+que fecha a função.

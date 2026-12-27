@@ -1,0 +1,26 @@
+O export do Rust
+
+Três coisas transformam uma função comum em uma que o JavaScript vê:
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn dobro(n: i32) -> i32 {
+        n * 2
+    }
+
+- no_mangle mantém o nome. "Mangle" é embaralhar: o Rust faz isso para que
+  duas bibliotecas possam ter funções com o mesmo nome.
+- pub deixa a função visível fora do arquivo.
+- extern "C" usa uma forma combinada de passar parâmetros, que outras
+  linguagens também entendem.
+
+O unsafe está ali porque o Rust não consegue garantir que não exista outra
+função com o mesmo nome. Quem garante é você.
+
+O comando que o wasmlings roda para criar o .wasm é, em resumo:
+
+    // rustc --target wasm32-unknown-unknown --crate-type cdylib ex021.rs
+
+Aperte b e compare com o exercício 2. São as mesmas três instruções.
+
+Onde se erra: esquecer o atributo. O Rust não reclama, porque a função está
+certa. O erro só aparece quando o JavaScript a procura.

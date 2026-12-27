@@ -1,0 +1,25 @@
+O caso perfeito, e a ferramenta do trabalho
+
+Uma foto de celular tem uns 12 milhões de pontos, ou 48 milhões de bytes. É
+muita conta igual, em sequência, em cima de um dado só: exatamente o que o
+WebAssembly faz melhor. Na página, o canvas entrega os pontos neste formato:
+
+    const { data } = pincel.getImageData(0, 0, largura, altura);
+
+Você acabou de fazer à mão a ponte entre os dois mundos. No trabalho, quem a
+escreve é uma ferramenta, o wasm-bindgen:
+
+    #[wasm_bindgen]
+    pub fn saudar(nome: &str) -> String {
+        format!("Olá, {nome}!")
+    }
+
+Ela cria sozinha o reservar, o from_raw_parts, o TextDecoder e o soltar, e o
+JavaScript chama saudar("Ana") como uma função comum. O wasm-pack junta tudo
+em um pacote pronto para instalar com npm.
+
+Agora você sabe o que ela faz por baixo, e é isso que ajuda quando algo dá
+errado.
+
+Onde se erra: fazer a conta com u8. O vermelho vezes 299 não cabe, dá a
+volta e a foto fica cheia de manchas.

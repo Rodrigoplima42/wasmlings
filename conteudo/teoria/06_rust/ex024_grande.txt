@@ -1,0 +1,22 @@
+Números grandes nos dois lados
+
+O número comum do JavaScript é um f64. Ele é exato com inteiros só até 2
+elevado a 53, uns 9 quatrilhões. Um u64 vai mais longe, e converter perderia
+o final do número. Por isso o i64 e o u64 viram BigInt:
+
+    const total = modulo.total();     // 6227020800n
+    console.log(total + 1n);          // 6227020801n
+    console.log(Number(total) + 1);   // 6227020801
+
+Um BigInt não se mistura com um número comum: total + 1 é um erro. Quando se
+sabe que o valor é pequeno, Number(...) converte.
+
+Quando a conta não cabe, o que acontece depende de como o programa foi
+compilado. Em um cargo run comum, o Rust para com um pânico. Com otimização,
+como aqui e em qualquer programa publicado, ele deixa dar a volta.
+
+Se isso importa, diga o que você quer com checked_mul, que devolve um
+Option, ou saturating_mul, que para no máximo.
+
+Onde se erra: trocar só o tipo depois da seta. A conta já deu a volta antes,
+dentro do u32.

@@ -1,0 +1,8 @@
+É a mesma forma da conta que diminui $quantos, logo abaixo: ler, calcular e
+guardar de volta.
+~
+São quatro linhas: ponha $endereco na pilha, ponha 4, some e guarde em
+$endereco.
+~
+As linhas são: local.get $endereco, i32.const 4, i32.add e
+local.set $endereco.

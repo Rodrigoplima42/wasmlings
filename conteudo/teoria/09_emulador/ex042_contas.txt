@@ -1,0 +1,22 @@
+Contas com bits
+
+    12 em bits:            1 1 0 0
+    10 em bits:            1 0 1 0
+
+    | "ou":                1 1 1 0    // 14: um dos dois
+    & "e":                 1 0 0 0    // 8: os dois
+    ^ "ou exclusivo":      0 1 1 0    // 6: só um dos dois
+
+O ^ tem uma propriedade curiosa: feito duas vezes com o mesmo número, volta
+ao começo. O CHIP-8 usa isso para desenhar, como você vai ver no exercício
+46.
+
+Cada registrador tem 8 bits, então vai até 255. Somar 10 a 250 dá 4, como um
+relógio que passa da meia-noite. Os jogos usam isso de propósito: para andar
+para trás, somam 255, que é o mesmo que tirar 1.
+
+O + comum do Rust não serve aqui. Sem otimização, ele causa um pânico quando
+o número não cabe. O wrapping_add diz que dar a volta é o que você quer.
+
+Onde se erra: usar | no lugar de ||, ou o contrário. Um trabalha com os bits
+de dois números, o outro com duas respostas de sim ou não.

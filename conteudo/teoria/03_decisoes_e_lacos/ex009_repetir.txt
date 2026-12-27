@@ -1,0 +1,29 @@
+Laços
+
+Em outras linguagens, o laço repete até você mandar parar. Aqui é o
+contrário: ele acaba sozinho, a não ser que você mande voltar.
+
+    (local $i i32)
+    loop $de_novo
+      call $trabalhar
+
+      local.get $i
+      i32.const 1
+      i32.add
+      local.tee $i         ;; guarda e deixa na pilha
+      i32.const 10
+      i32.lt_s
+      br_if $de_novo       ;; volta enquanto $i < 10
+    end
+
+O br, de "branch", pula sempre. O br_if pula se o valor for diferente de
+zero.
+
+Um Assembly comum pula para qualquer linha do programa. No WebAssembly só dá
+para pular para um loop ou um block que esteja em volta. Isso evita que o
+programa caia no meio de outra função, e é o que permite conferir tudo antes
+de rodar.
+
+Onde se erra: neste exercício, passar zero. O laço roda uma vez antes de
+olhar o $n, que vira -1 e vai descendo quase sem fim. O próximo exercício
+mostra como olhar antes.

@@ -1,0 +1,22 @@
+O número que representa um objeto
+
+Este é o jeito de usar algo grande que mora do lado do Rust. O JavaScript
+não vê o que há dentro. Ele só segura o endereço e o mostra de volta:
+
+    const jogo = modulo.criar();   // 1114120, por exemplo
+    modulo.passo(jogo);
+    modulo.passo(jogo);
+
+- Box<T> no resultado: o Rust põe o objeto na memória e entrega o endereço.
+  A partir daí, o Rust não cuida mais dele.
+- &mut T no parâmetro: usa o objeto, podendo mudá-lo, e o deixa onde está.
+- &T no parâmetro: só olha.
+
+No .wasm, os três são a mesma coisa, um i32. A diferença só existe para o
+compilador do Rust.
+
+O emulador do fim do curso funciona assim: uma máquina inteira, com memória
+e tela, representada por um número do lado do JavaScript.
+
+Onde se erra: passar um número qualquer. O Rust confia que é um endereço
+válido e lê o que houver lá. Não há como ele conferir.

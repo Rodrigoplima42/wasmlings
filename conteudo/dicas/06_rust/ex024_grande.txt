@@ -1,0 +1,7 @@
+O tipo do resultado aparece em dois lugares: depois da seta e na variável. O
+n pode continuar como está.
+~
+Depois da troca, o Rust não multiplica um u64 por um u32. Converta o fator
+dentro do laço.
+~
+A linha do laço fica: resultado *= u64::from(fator);

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cobrinha, em WebAssembly</title>
+<style>
+  :root { color-scheme: dark; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-content: center; gap: 1rem;
+    background: #14121f; color: #e8e4f5; font: 16px/1.5 system-ui, sans-serif;
+  }
+  header { display: flex; justify-content: space-between; align-items: baseline; }
+  h1 { margin: 0; font-size: 1.25rem; }
+  output { font-variant-numeric: tabular-nums; }
+  .quadro { position: relative; }
+  canvas { display: block; width: min(92vw, 640px); border-radius: 10px; background: #1d1a2e; }
+  .recado {
+    position: absolute; inset: 0; display: grid; place-content: center; text-align: center;
+    background: #14121fd0; border-radius: 10px; font-size: 1.25rem;
+  }
+  .recado[hidden] { display: none; }
+  footer { color: #a49dc0; font-size: .875rem; max-width: 640px; }
+  kbd { border: 1px solid #57507a; border-radius: 4px; padding: 0 .35em; font: inherit; }
+</style>
+</head>
+<body>
+<header><h1>Cobrinha</h1><output id="pontos">0 pontos</output></header>
+<div class="quadro">
+  <canvas id="tela" width="640" height="480"></canvas>
+  <div class="recado" id="recado"></div>
+</div>
+<footer>
+  Setas ou <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> para virar, <kbd>Espaço</kbd> para pausar.
+  As regras estão no seu .wasm, de {{TAMANHO}} bytes. Esta página só chama <code>andar</code> e pinta a
+  memória dele.
+</footer>
+<script type="module">
+const bytes = Uint8Array.from(atob("{{WASM}}"), (letra) => letra.charCodeAt(0));
+const largura = 16, altura = 12, LADO = 40, INICIAL = 3;
+const sortear = (quantas) => Math.floor(Math.random() * quantas);
+const { instance } = await WebAssembly.instantiate(bytes, { js: { largura, altura, sortear } });
+const modulo = instance.exports;
+
+const pincel = document.querySelector("#tela").getContext("2d");
+const recado = document.querySelector("#recado");
+const pontos = document.querySelector("#pontos");
+const DIRECOES = {
+  ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0],
+  KeyW: [0, -1], KeyS: [0, 1], KeyA: [-1, 0], KeyD: [1, 0],
+};
+let estado = "parado"; // parado, jogando, pausado ou perdeu
+let viradas = []; // uma por passo, para duas teclas rápidas não virarem a cobra para trás
+let relogio;
+
+function desenhar() {
+  const casas = new Uint8Array(modulo.memoria.buffer, 0, largura * altura);
+  const cabeca = modulo.casa(modulo.x.value, modulo.y.value);
+  const tamanho = modulo.tamanho.value;
+  pincel.clearRect(0, 0, largura * LADO, altura * LADO);
+  casas.forEach((valor, casa) => {
+    const x = (casa % largura) * LADO, y = Math.floor(casa / largura) * LADO;
+    if (valor > 0) {
+      pincel.fillStyle = casa === cabeca ? "#c9b8ff" : `hsl(255 70% ${40 + (25 * valor) / tamanho}%)`;
+      pincel.beginPath();
+      pincel.roundRect(x + 2, y + 2, LADO - 4, LADO - 4, 8);
+      pincel.fill();
+    } else if (casa === modulo.comida.value) {
+      pincel.fillStyle = "#ffb454";
+      pincel.beginPath();
+      pincel.arc(x + LADO / 2, y + LADO / 2, LADO / 3.2, 0, 2 * Math.PI);
+      pincel.fill();
+    }
+  });
+  const total = tamanho - INICIAL;
+  pontos.textContent = total === 1 ? "1 ponto" : `${total} pontos`;
+}
+
+function avisar(texto) {
+  recado.hidden = !texto;
+  recado.innerHTML = texto;
+}
+
+function passo() {
+  if (viradas.length > 0) modulo.virar(...viradas.shift());
+  if (!modulo.andar()) {
+    estado = "perdeu";
+    avisar("Bateu!<br><kbd>Enter</kbd> para jogar de novo");
+    return;
+  }
+  desenhar();
+  // Fica mais rápido a cada comida.
+  relogio = setTimeout(passo, Math.max(75, 170 - 4 * (modulo.tamanho.value - INICIAL)));
+}
+
+function comecar() {
+  modulo.comecar();
+  viradas = [];
+  continuar();
+}
+
+function continuar() {
+  estado = "jogando";
+  avisar("");
+  desenhar();
+  clearTimeout(relogio);
+  relogio = setTimeout(passo, 170);
+}
+
+addEventListener("keydown", (evento) => {
+  const direcao = DIRECOES[evento.code];
+  if (direcao || evento.code === "Space") evento.preventDefault();
+  if (evento.code === "Enter" && ["parado", "perdeu"].includes(estado)) comecar();
+  else if (evento.code === "Space" && estado === "jogando") {
+    estado = "pausado";
+    clearTimeout(relogio);
+    avisar("Pausado<br><kbd>Espaço</kbd> para continuar");
+  } else if (evento.code === "Space" && estado === "pausado") continuar();
+  else if (direcao && estado === "jogando" && viradas.length < 2) viradas.push(direcao);
+});
+
+modulo.comecar();
+desenhar();
+avisar("<kbd>Enter</kbd> para começar");
+</script>
+</body>
+</html>

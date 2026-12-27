@@ -1,0 +1,9 @@
+São cinco linhas: três põem valores na pilha, uma multiplica e uma diminui.
+~
+A multiplicação vem antes, mas o $pago precisa estar embaixo dela na pilha.
+Por isso ele é o primeiro a entrar, e fica lá esperando.
+~
+Ponha na pilha $pago, $preco e $quantidade, nessa ordem. O i32.mul usa só os
+dois de cima e deixa o $pago quieto.
+~
+Depois dos três local.get, vêm i32.mul e, por último, i32.sub.

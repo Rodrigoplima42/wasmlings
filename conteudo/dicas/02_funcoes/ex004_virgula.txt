@@ -1,0 +1,7 @@
+O tipo vem antes do ponto, no nome da instrução. Procure as que falam de
+inteiros no meio de uma conta com vírgula.
+~
+O i32.mul precisa de dois i32 na pilha, mas ali há dois f64. Existe uma
+instrução que faz a mesma conta com f64.
+~
+Troque i32.mul por f64.mul e i32.add por f64.add.

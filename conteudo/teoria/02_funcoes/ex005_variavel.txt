@@ -1,0 +1,27 @@
+Variáveis
+
+A pilha é boa para contas, mas cada instrução gasta o que usa. Quando um
+valor vai ser usado mais de uma vez, ele precisa de um lugar com nome:
+
+    (func (export "dobro_mais_um") (param $n i32) (result i32)
+      (local $dobro i32)
+      local.get $n
+      i32.const 2
+      i32.mul
+      local.set $dobro     ;; sai da pilha e vai para a variável
+      local.get $dobro     ;; volta uma cópia para a pilha
+      i32.const 1
+      i32.add
+    )
+
+As variáveis são criadas todas no começo da função, antes da primeira
+instrução, e já nascem valendo zero.
+
+Um parâmetro também é uma variável: dá para mudar o valor dele com
+local.set, e quem chamou a função nem percebe.
+
+Existe ainda o local.tee, que guarda e deixa o valor na pilha. É um set
+seguido de um get.
+
+Onde se erra: esquecer o set. O programa pode até rodar, mas a conta é feita
+com zero, porque é isso que a variável tinha desde o começo.

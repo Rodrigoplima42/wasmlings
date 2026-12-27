@@ -1,0 +1,7 @@
+O único número do módulo está na linha do i32.const. As linhas que começam
+com ;; são comentários e não mudam nada.
+~
+O i32.const cria um número inteiro, e o número vem logo depois dele. Troque
+só o número, sem mexer no resto da linha.
+~
+A linha fica assim: i32.const 42

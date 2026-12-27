@@ -1,0 +1,25 @@
+Erros que atravessam
+
+Um Result e um Option não passam para o JavaScript. É preciso combinar um
+jeito de dizer que não deu certo:
+
+- um valor impossível, como -1 em um preço;
+- um f64::NAN, que o JavaScript confere com Number.isNaN;
+- um código, em que 0 quer dizer que deu certo e cada outro número é um
+  problema diferente.
+
+Do lado do JavaScript, a camada fina do exercício 23 transforma isso em algo
+melhor:
+
+    function preco(codigo) {
+      const valor = modulo.preco(codigo);
+      if (valor < 0) throw new Error(`não existe o código ${codigo}`);
+      return valor;
+    }
+
+O pânico fica para o que nunca deveria acontecer, ou seja, um defeito no seu
+código. Depois de um, o mais seguro é não usar mais aquele módulo: a função
+parou no meio, e o que ela estava mudando pode ter ficado pela metade.
+
+Onde se erra: escolher um valor que pode ser verdadeiro. Se um preço pudesse
+ser negativo, o -1 não serviria.

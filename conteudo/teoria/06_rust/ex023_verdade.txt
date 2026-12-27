@@ -1,0 +1,21 @@
+Uma camada fina por cima
+
+É comum não chamar o módulo direto. Escreve-se uma função em JavaScript que
+esconde os detalhes, e o resto da página usa só ela:
+
+    function maiorDeIdade(idade) {
+      return modulo.maior_de_idade(idade) === 1;
+    }
+
+Quem chama maiorDeIdade nem sabe que há WebAssembly por baixo. Se um dia o
+módulo mudar, só essa função muda junto.
+
+O 1 já funcionaria em um if, porque o JavaScript trata qualquer número
+diferente de zero como verdade. O problema aparece em outros lugares: ao
+mostrar na tela, ao guardar em um JSON ou ao comparar com === true.
+
+No outro sentido não é preciso converter: passar true para um parâmetro bool
+funciona, porque o JavaScript o transforma em 1.
+
+Onde se erra: passar 2 para um bool. O Rust confia que só vai receber 0 ou
+1, e com outro número o comportamento é imprevisível.

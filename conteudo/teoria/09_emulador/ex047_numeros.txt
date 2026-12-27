@@ -1,0 +1,24 @@
+Um número que se lê e um número que se guarda
+
+Para a máquina, 254 é um byte só: 1111 1110. Para mostrá-lo, é preciso
+descobrir três algarismos que não estão guardados em lugar nenhum:
+
+    254 / 100        // 2
+    254 / 10 % 10    // 5
+    254 % 10         // 4
+
+Você nunca pensa nisso porque alguém já escreveu. O console.log e o println!
+fazem essa mesma conta a cada número que mostram.
+
+O CHIP-8 tinha uma instrução só para isso, porque a máquina não sabe
+dividir. Veja a lista: há soma e subtração, mas nem multiplicação nem
+divisão. Um jogo que precisasse de uma teria de somar várias vezes.
+
+A FX55 e a FX65, já prontas, guardam e leem vários registradores de uma vez.
+Como só há 16, os jogos vivem trocando valores com a memória.
+
+Repare na fonte, lá em cima do arquivo. O 0 é F0 90 90 90 F0, a mesma figura
+do exercício anterior com uma linha a mais.
+
+Onde se erra: fazer a conta em u8. O algarismo F vezes 5 cabe, mas o Rust
+não mistura u8 com u16, e o I é um u16.

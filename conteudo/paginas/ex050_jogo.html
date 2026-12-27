@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHIP-8, em WebAssembly</title>
+<style>
+  :root { color-scheme: dark; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-content: center; gap: 1rem;
+    background: #0f1714; color: #dcefe4; font: 16px/1.5 system-ui, sans-serif;
+  }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  h1 { margin: 0; font-size: 1.25rem; }
+  .quadro { position: relative; }
+  canvas {
+    display: block; width: min(92vw, 768px); aspect-ratio: 2; border-radius: 10px;
+    background: #16241e; image-rendering: pixelated;
+  }
+  .recado {
+    position: absolute; inset: 0; display: grid; place-content: center; text-align: center;
+    background: #0f1714d0; border-radius: 10px; font-size: 1.25rem; padding: 1rem;
+  }
+  .recado[hidden] { display: none; }
+  footer { color: #8fb0a0; font-size: .875rem; max-width: 768px; }
+  kbd { border: 1px solid #40604f; border-radius: 4px; padding: 0 .35em; font: inherit; }
+  button, .arquivo {
+    border: 1px solid #40604f; border-radius: 6px; padding: .25rem .75rem; cursor: pointer;
+    background: #1c2e26; color: inherit; font: inherit;
+  }
+  button:focus-visible, .arquivo:focus-within { outline: 2px solid #8be3b4; }
+  .arquivo input { position: absolute; opacity: 0; width: 1px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="nome">Quebra-tijolos</h1>
+  <div>
+    <button id="recomecar">Recomeçar</button>
+    <label class="arquivo">Abrir outro .ch8<input type="file" id="arquivo" accept=".ch8,.rom,.bin"></label>
+  </div>
+</header>
+<div class="quadro">
+  <canvas id="tela" width="64" height="32"></canvas>
+  <div class="recado" id="recado"></div>
+</div>
+<footer>
+  <kbd>←</kbd> <kbd>→</kbd> movem a raquete. Em outros jogos, as 16 teclas são <kbd>1</kbd> a <kbd>4</kbd>,
+  <kbd>Q</kbd> a <kbd>R</kbd>, <kbd>A</kbd> a <kbd>F</kbd> e <kbd>Z</kbd> a <kbd>V</kbd>. <kbd>P</kbd> pausa.
+  O processador que roda o jogo é o seu .wasm, de {{TAMANHO}} bytes.
+</footer>
+<script type="module">
+const paraBytes = (texto) => Uint8Array.from(atob(texto), (letra) => letra.charCodeAt(0));
+const LARGURA = 64, ALTURA = 32, COMECO = 0x200, MEMORIA = 4096;
+const TECLAS = {
+  Digit1: 0x1, Digit2: 0x2, Digit3: 0x3, Digit4: 0xc,
+  KeyQ: 0x4, KeyW: 0x5, KeyE: 0x6, KeyR: 0xd,
+  KeyA: 0x7, KeyS: 0x8, KeyD: 0x9, KeyF: 0xe,
+  KeyZ: 0xa, KeyX: 0x0, KeyC: 0xb, KeyV: 0xf,
+  ArrowLeft: 0x4, ArrowRight: 0x6, ArrowUp: 0x2, ArrowDown: 0x8, Space: 0x5,
+};
+const recado = document.querySelector("#recado");
+const pincel = document.querySelector("#tela").getContext("2d");
+const imagem = pincel.createImageData(LARGURA, ALTURA);
+const ACESO = [139, 227, 180, 255], APAGADO = [22, 36, 30, 255];
+
+let modulo, chip;
+let jogo = paraBytes("{{JOGO}}");
+let estado = "parado"; // parado, jogando, pausado ou caiu
+let motivo = "";
+
+const importa = {
+  js: {
+    avisar: (inicio, tamanho) => {
+      motivo = new TextDecoder().decode(new Uint8Array(modulo.memory.buffer, inicio, tamanho));
+    },
+  },
+};
+const compilado = await WebAssembly.compile(paraBytes("{{WASM}}"));
+
+function avisar(texto) {
+  recado.hidden = !texto;
+  recado.textContent = texto;
+}
+
+/** Uma máquina nova a cada vez: depois de um pânico, a antiga não serve mais. */
+async function ligar() {
+  modulo = (await WebAssembly.instantiate(compilado, importa)).exports;
+  chip = modulo.criar();
+  new Uint8Array(modulo.memory.buffer, modulo.memoria(chip), MEMORIA).set(jogo, COMECO);
+  modulo.semear(chip, crypto.getRandomValues(new Uint32Array(1))[0]);
+}
+
+async function comecar() {
+  await ligar();
+  estado = "jogando";
+  avisar("");
+}
+
+function pintar() {
+  const pontos = new Uint8Array(modulo.memory.buffer, modulo.tela(chip), LARGURA * ALTURA);
+  pontos.forEach((aceso, i) => imagem.data.set(aceso ? ACESO : APAGADO, i * 4));
+  pincel.putImageData(imagem, 0, 0);
+}
+
+// O som só pode começar depois de a pessoa apertar algo: é uma regra dos navegadores.
+let volume;
+function apitar(ligado) {
+  if (!volume) {
+    if (!ligado) return;
+    const audio = new AudioContext();
+    const nota = new OscillatorNode(audio, { type: "square", frequency: 440 });
+    volume = new GainNode(audio, { gain: 0 });
+    nota.connect(volume).connect(audio.destination);
+    nota.start();
+  }
+  volume.gain.value = ligado ? 0.05 : 0;
+}
+
+const QUADRO = 1000 / 60; // milissegundos
+let antes = 0;
+let sobra = 0;
+function repetir(agora) {
+  requestAnimationFrame(repetir);
+  // Em uma tela de 144 Hz, o jogo continua a 60 quadros por segundo.
+  sobra = Math.min(sobra + agora - antes, 5 * QUADRO);
+  antes = agora;
+  if (estado !== "jogando") return;
+  try {
+    for (; sobra >= QUADRO; sobra -= QUADRO) modulo.quadro(chip);
+    pintar();
+    apitar(modulo.tocando(chip) === 1);
+  } catch (erro) {
+    estado = "caiu";
+    apitar(false);
+    avisar(`O emulador parou: ${motivo.split("\n").at(-1) || erro.message}`);
+  }
+}
+
+addEventListener("keydown", (evento) => {
+  if (evento.ctrlKey || evento.metaKey || evento.altKey) return;
+  if (estado === "parado" && evento.code === "Enter") comecar();
+  else if (evento.code === "KeyP" && !evento.repeat && ["jogando", "pausado"].includes(estado)) {
+    estado = estado === "jogando" ? "pausado" : "jogando";
+    apitar(false);
+    avisar(estado === "pausado" ? "Pausado. Aperte P para continuar" : "");
+  }
+  const tecla = TECLAS[evento.code];
+  if (tecla === undefined || evento.target.closest("button, label")) return;
+  evento.preventDefault();
+  if (chip) modulo.tecla(chip, tecla, true);
+});
+addEventListener("keyup", (evento) => {
+  const tecla = TECLAS[evento.code];
+  if (tecla !== undefined && chip) modulo.tecla(chip, tecla, false);
+});
+
+document.querySelector("#recomecar").addEventListener("click", (evento) => {
+  evento.target.blur(); // para o espaço ser do jogo, e não do botão
+  comecar();
+});
+document.querySelector("#arquivo").addEventListener("change", async ({ target }) => {
+  const [arquivo] = target.files;
+  if (!arquivo) return;
+  if (arquivo.size > MEMORIA - COMECO) {
+    avisar("Este arquivo não cabe na memória do CHIP-8. Ele é mesmo um jogo?");
+    return;
+  }
+  jogo = new Uint8Array(await arquivo.arrayBuffer());
+  document.querySelector("#nome").textContent = arquivo.name;
+  target.blur();
+  comecar();
+});
+
+await ligar();
+pintar();
+avisar("Aperte Enter para começar");
+requestAnimationFrame(repetir);
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+Uma promessa que o Rust não confere
+
+Dentro de extern "C" não há código, só a forma da função. O corpo dela está
+em outro lugar, e o Rust acredita no que você escreveu.
+
+    #[link(wasm_import_module = "js")]
+    unsafe extern "C" {
+        safe fn agora() -> f64;
+        fn escrever(inicio: *const u8, tamanho: usize);
+    }
+
+O unsafe do bloco lembra isso: se os tipos não baterem com os do outro lado,
+ninguém avisa. O safe na função diz que chamá-la não oferece perigo, seja
+qual for o valor. Sem ele, cada chamada fica dentro de um unsafe { }.
+
+O println! não funciona aqui. Ele compila, mas não mostra nada, porque um
+módulo não tem tela. Tudo o que aparece passa por uma função pedida ao
+JavaScript, como esta.
+
+Existem outros alvos em que ele funciona. O wasm32-wasip1 é feito para
+rodar fora do navegador, com um conjunto padrão de funções para tela,
+arquivos e relógio, chamado WASI.
+
+Onde se erra: esquecer o #[link]. O Rust procura a função em outro lugar,
+não a acha e falha no fim, sem conseguir apontar uma linha.

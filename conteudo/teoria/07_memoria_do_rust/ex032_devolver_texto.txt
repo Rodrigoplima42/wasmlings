@@ -1,0 +1,26 @@
+Um String são três números
+
+Na memória, um String ocupa 12 bytes no WebAssembly: onde estão as letras,
+quantos bytes estão em uso e quanto espaço há. As letras ficam em outro
+lugar.
+
+    Box  →  [ endereço | tamanho | espaço ]  →  V o c ê . . .
+
+Por isso são dois passos. O Box leva ao String, e o String leva às letras.
+
+O tipo da lista ao lado ajuda a lembrar o que cada um faz:
+
+    fn saudar(...) -> Box<String>     // cria e entrega
+    fn inicio(texto: &String)         // só olha
+    fn tamanho(texto: &String)        // só olha
+    fn soltar(texto: Box<String>)     // recebe de volta e apaga
+
+O JavaScript precisa copiar as letras antes de chamar soltar. Depois disso,
+o endereço pode já estar com outro texto.
+
+É trabalhoso, e por isso ninguém faz à mão em um projeto grande. Há uma
+ferramenta, o wasm-bindgen, que escreve esse vaivém sozinha. Ela aparece no
+exercício 38.
+
+Onde se erra: soltar antes de ler. Às vezes o texto ainda está lá, e o erro
+só aparece de vez em quando.

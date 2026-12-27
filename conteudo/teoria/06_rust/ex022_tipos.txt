@@ -1,0 +1,25 @@
+Que tipo vira o quê
+
+    Rust                    WebAssembly    JavaScript
+    i32, u32, i16, u8...    i32            número
+    i64, u64                i64            BigInt
+    f32                     f32            número
+    f64                     f64            número
+    bool, char              i32            número
+    &T, Box<T>, usize       i32            número
+
+Quando o JavaScript passa 9.5 para um i32, ele corta a parte depois da
+vírgula, e ninguém é avisado. Se passar um texto, ele tenta converter:
+"12" vira 12, e "oi" vira 0.
+
+O contrário também engana. Um u32 grande, como 4000000000, chega ao
+JavaScript negativo, porque o WebAssembly não guarda se havia sinal. Para
+consertar, usa-se >>> 0 do lado de lá:
+
+    console.log(modulo.grande() >>> 0);
+
+Um endereço também é só um número, e por isso um & e um Box passam como i32.
+Isso vai ser muito útil daqui a pouco.
+
+Onde se erra: testar só com números inteiros. Tudo parece certo até alguém
+usar o programa com um preço.

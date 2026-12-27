@@ -1,0 +1,19 @@
+Projeto: o jogo da cobrinha
+
+Você já conhece as peças do WebAssembly. Agora vai juntá-las em um jogo de
+verdade, escrito inteiro em WAT.
+
+- 16: o tabuleiro na memória
+- 17: a cabeça anda
+- 18: o corpo vai atrás
+- 19: comer e crescer
+- 20: bater, perder e jogar no navegador
+
+Cada exercício traz as peças anteriores já prontas, então você escreve só a
+parte nova. Se pular um, o próximo funciona do mesmo jeito.
+
+O arquivo fica mais comprido a cada passo. Não precisa ler tudo: procure o
+TODO. O resto está lá para você espiar quando quiser.
+
+Aqui na tela o jogo aparece em letras. No exercício 20, a tecla j abre o jogo
+no navegador, rodando o código que você escreveu.

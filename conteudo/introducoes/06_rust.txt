@@ -1,0 +1,19 @@
+Agora em Rust
+
+Você já sabe o que existe dentro de um .wasm. No trabalho, quase ninguém o
+escreve à mão: escreve em outra linguagem, e o compilador faz o resto.
+
+    fn soma(a, b)  →  rustc  →  local.get, local.get, i32.add
+
+O Rust é uma das linguagens mais usadas para isso. Ele não precisa de nada
+rodando por trás para cuidar da memória, então o .wasm sai pequeno e rápido.
+
+- A maioria dos exercícios é em Rust. O JavaScript que usa o módulo está no
+  começo do arquivo, como antes.
+- Em alguns é o contrário: o Rust já está pronto, e você escreve o
+  JavaScript.
+- A tecla b continua valendo. Agora ela mostra em que o seu Rust se
+  transformou.
+
+Ajuda já ter visto um pouco de Rust: funções, struct, & e Box. Se nunca viu,
+dá para seguir pelas dicas, ou passar antes pelo crablings.

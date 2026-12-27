@@ -1,0 +1,7 @@
+A memória em si está em modulo.memory.buffer. É ela que vai no primeiro
+lugar.
+~
+O começo e o tamanho vêm das duas funções do módulo. Não esqueça os
+parênteses de cada chamada.
+~
+new Uint8Array(modulo.memory.buffer, modulo.inicio(), modulo.tamanho())

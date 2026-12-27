@@ -1,0 +1,5 @@
+É a mesma dupla do exercício 32: o endereço das letras e quantos bytes são.
+~
+A função avisar recebe os dois como parâmetros, nesta ordem.
+~
+avisar(texto.as_ptr(), texto.len());

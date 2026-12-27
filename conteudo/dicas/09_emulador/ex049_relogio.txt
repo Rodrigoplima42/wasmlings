@@ -1,0 +1,8 @@
+As duas instruções são cópias, uma em cada sentido. O padrão delas é
+(0xF, _, 0x07) e (0xF, _, 0x15).
+~
+Em tique: self.relogio = self.relogio.saturating_sub(1); e o mesmo para
+self.som.
+~
+(0xF, _, 0x07) => self.v[x] = self.relogio,
+(0xF, _, 0x15) => self.relogio = self.v[x],

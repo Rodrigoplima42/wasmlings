@@ -1,0 +1,30 @@
+Você fez um processador
+
+Do lado do navegador, sobra muito pouco:
+
+    function desenhar() {
+      modulo.quadro(chip);
+      // pinta os 2048 pontos de modulo.tela(chip)
+      requestAnimationFrame(desenhar);
+    }
+
+Pense em quantas camadas há nesse jogo:
+
+- o jogo está escrito para o CHIP-8, um processador que nunca existiu;
+- o CHIP-8 é um programa seu, em Rust;
+- o Rust virou WebAssembly, outro processador que não existe;
+- o navegador traduz isso para o processador de verdade.
+
+E ainda sobra tempo de folga em cada quadro.
+
+Na página, dá para abrir outros programas de CHIP-8, em arquivos .ch8. Há
+muitos na internet, feitos por gente que faz jogos para ele até hoje. Alguns
+contam com pequenas diferenças entre as versões da máquina e podem se
+comportar de um jeito estranho.
+
+Daqui, os próximos passos são o wasm-bindgen, para projetos com Rust e
+JavaScript, e o WASI, para WebAssembly fora do navegador. E, se bateu a
+curiosidade, o Game Boy é o emulador que muita gente faz depois deste.
+
+Onde se erra: dar o tique dentro do for. O relógio correria 12 vezes mais
+rápido, e o jogo também.

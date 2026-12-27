@@ -1,0 +1,8 @@
+Antes do if, a pilha precisa ter a resposta da comparação: ponha $a e $b e
+use i32.gt_s.
+~
+Dentro do if, deixe $a na pilha. Dentro do else, deixe $b. O (result i32) ao
+lado do if avisa que os dois lados vão deixar um número.
+~
+A ordem é: local.get $a, local.get $b, i32.gt_s, if (result i32),
+local.get $a, else, local.get $b, end.

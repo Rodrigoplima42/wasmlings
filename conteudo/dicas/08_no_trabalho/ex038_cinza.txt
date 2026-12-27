@@ -1,0 +1,8 @@
+Comece criando três variáveis com as cores já convertidas, como em
+let verde = u32::from(ponto[1]);
+~
+Com as três em u32, a fórmula é a do começo do arquivo. O resultado cabe em
+um byte, então termina com as u8.
+~
+let brilho = ((vermelho * 299 + verde * 587 + azul * 114) / 1000) as u8;
+Depois, ponto[0] = brilho; e o mesmo para ponto[1] e ponto[2].

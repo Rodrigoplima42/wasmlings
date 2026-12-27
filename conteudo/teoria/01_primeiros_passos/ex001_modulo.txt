@@ -1,0 +1,29 @@
+Do texto ao .wasm
+
+Um programa WebAssembly se chama módulo. É um arquivo .wasm, feito só de
+bytes: ótimo para a máquina, ruim para gente. Por isso existe o WAT, que é o
+mesmo módulo escrito em texto. O programa wat2wasm transforma um no outro.
+
+    (module
+      (func (export "idade") (result i32)
+        i32.const 30
+      )
+    )
+
+- func cria uma função.
+- export dá o nome pelo qual o JavaScript vai encontrá-la.
+- result i32 diz que ela devolve um inteiro de 32 bits.
+- i32.const cria um número inteiro.
+
+Do outro lado, o JavaScript carrega os bytes e chama a função como se fosse
+dele:
+
+    const { instance } = await WebAssembly.instantiate(bytes);
+    const modulo = instance.exports;
+    console.log(modulo.idade()); // 30
+
+Aqui, o wasmlings cuida dessa parte de carregar. Aperte b para ver os bytes
+que saíram do seu arquivo.
+
+Onde se erra: esquecer o export. A função existe, mas fica escondida dentro
+do módulo, e o JavaScript não a encontra.

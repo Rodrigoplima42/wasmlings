@@ -1,0 +1,23 @@
+A memória
+
+O (memory 1) pede uma página de memória. Uma página tem 64 KB, ou 65536
+bytes, todos começando em zero. Um módulo pode pedir mais, até 4 GB.
+
+Um byte guarda de 0 a 255. Para um número maior, juntam-se vários. É o que
+acontece com o 1000, guardado no endereço 0:
+
+    ;; endereço:   0    1    2    3
+    ;; bytes:      e8   03   00   00
+
+O pedaço menos importante vem primeiro: 0x3e8 é 1000, e o e8 aparece antes
+do 03. É assim também dentro do seu computador.
+
+A memória não sabe o que há nela. Os mesmos quatro bytes podem ser um
+número, quatro letras ou um pedaço de uma foto. Quem decide é a instrução
+que lê.
+
+Ler além do fim derruba o programa na hora. Mas ler no lugar errado, dentro
+da memória, dá só um valor sem sentido, e nenhum aviso.
+
+Onde se erra: a ordem na pilha. O i32.store quer primeiro o endereço e
+depois o valor.

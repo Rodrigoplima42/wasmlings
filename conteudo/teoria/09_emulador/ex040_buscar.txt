@@ -1,0 +1,23 @@
+Qual byte vem primeiro
+
+Um número de dois bytes pode ser guardado em duas ordens:
+
+    // 0x602A
+    60 2A    // o pedaço maior primeiro: "big endian"
+    2A 60    // o pedaço menor primeiro: "little endian"
+
+O CHIP-8 usa a primeira, que é a ordem em que a gente escreve. O WebAssembly
+e o seu processador usam a segunda, como você viu no exercício 11. Por isso
+não dá para ler os dois bytes de uma vez: é preciso dizer a ordem, com
+from_be_bytes. O be é de "big endian".
+
+O pc anda logo na busca, antes de a instrução ser feita. Isso importa daqui
+a pouco: quando uma instrução manda pular para outro lugar, ela só precisa
+trocar o pc, e quando manda guardar para onde voltar, ele já aponta para a
+seguinte.
+
+O usize::from é preciso porque as posições de uma lista são sempre usize, e
+o pc é um u16.
+
+Onde se erra: somar 1 ao pc. A instrução seguinte começaria no meio desta, e
+o programa viraria uma sequência sem sentido.

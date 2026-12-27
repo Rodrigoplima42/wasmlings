@@ -1,0 +1,23 @@
+Ler, mudar e escrever no mesmo lugar
+
+Mudar algo na memória tem sempre a mesma forma. O endereço entra duas vezes,
+uma para escrever e outra para ler:
+
+    local.get $p       ;; para o store, no fim
+    local.get $p       ;; para o load
+    i32.load8_u
+    i32.const 1
+    i32.add
+    i32.store8         ;; memória[p] = memória[p] + 1
+
+O primeiro endereço fica no fundo da pilha durante toda a conta.
+
+O texto não foi copiado nem devolvido. O JavaScript escreveu na memória do
+módulo, o módulo mexeu ali mesmo e o JavaScript leu o resultado. É assim que
+um editor de fotos em WebAssembly trabalha, só que com milhões de bytes.
+
+O i32.and junta duas respostas de 0 ou 1. Só dá 1 se as duas forem 1, como o
+"e" de uma condição. Para o "ou", existe o i32.or.
+
+Onde se erra: esquecer que isso só vale para letras sem acento. O á ocupa
+dois bytes, e nenhum deles está entre 97 e 122.

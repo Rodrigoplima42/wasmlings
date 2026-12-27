@@ -1,0 +1,8 @@
+O número da tecla está em self.v[x], que é um u8. A posição em uma lista
+precisa ser usize: use usize::from.
+~
+A lista já guarda true ou false, então não é preciso comparar com nada. Para
+o contrário, ponha ! na frente.
+~
+(0xE, _, 0x9E) => self.pular_se(self.teclas[usize::from(self.v[x])]),
+(0xE, _, 0xA1) => a mesma coisa, com !self.teclas

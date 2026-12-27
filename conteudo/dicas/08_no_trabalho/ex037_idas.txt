@@ -1,0 +1,6 @@
+Troque a linha que mexe só em numeros[0] por um for que passe por todos.
+~
+Dentro do for, cada numero é uma referência que pode mudar. O asterisco
+chega ao valor: *numero
+~
+for numero in numeros { *numero *= 2; }

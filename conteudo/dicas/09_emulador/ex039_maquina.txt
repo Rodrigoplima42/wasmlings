@@ -1,0 +1,7 @@
+Os dois lugares têm um TODO. O primeiro é um valor na criação do Chip8. O
+segundo é a última linha de uma função.
+~
+O as_mut_ptr é um método das listas, como o as_ptr do exercício 32. A
+diferença é que por ele também dá para escrever.
+~
+Em criar, pc: COMECO. Em memoria, chip.memoria.as_mut_ptr()

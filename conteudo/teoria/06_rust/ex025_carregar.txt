@@ -1,0 +1,25 @@
+Do arquivo até a função
+
+Em uma página de verdade, os bytes vêm da internet, e existe um atalho que
+vai compilando enquanto o arquivo ainda chega:
+
+    const resposta = fetch("programa.wasm");
+    const { instance, module } =
+      await WebAssembly.instantiateStreaming(resposta, importa);
+
+O que volta são duas coisas:
+
+- module é o programa já compilado, que não muda e pode ser usado de novo.
+- instance é uma cópia viva dele, com memória e globais próprias.
+
+É a mesma diferença entre uma classe e um objeto. De um module dá para criar
+várias instances, e uma não atrapalha a outra.
+
+O instantiate devolve uma promessa, porque um .wasm grande leva tempo para
+compilar. Por isso o await: a página continua respondendo enquanto espera.
+
+Tudo o que o módulo pede precisa estar em importa. Pode haver coisas a mais,
+mas nunca a menos.
+
+Onde se erra: abrir a página com dois cliques no arquivo. Sem um servidor,
+mesmo que só na sua máquina, o navegador não deixa o fetch ler o .wasm.

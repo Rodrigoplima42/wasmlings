@@ -1,0 +1,26 @@
+Globais
+
+Uma global é uma variável do módulo. Ela é criada fora das funções, já com
+um valor:
+
+    (global $vidas (mut i32) (i32.const 3))
+    (global $maximo i32 (i32.const 9))
+
+O mut vem de "mutable", que pode mudar. Sem ele, a global é uma constante, e
+tentar mudá-la nem passa pelo wat2wasm.
+
+Ela também pode ser entregue ao JavaScript, que lê o valor com .value:
+
+    (global $pontos (export "pontos") (mut i32) (i32.const 0))
+
+    console.log(modulo.pontos.value);
+
+Por que não guardar tudo na memória? Dá para fazer isso, mas a global tem
+nome e tipo, e nenhum endereço errado passa por cima dela. A memória serve
+para o que é grande: listas, textos, um tabuleiro.
+
+Cada vez que o módulo é carregado, as globais começam de novo. Duas cópias
+do mesmo módulo não dividem nada.
+
+Onde se erra: usar local.get em uma global. São dois mundos separados, cada
+um com as suas instruções.

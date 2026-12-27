@@ -1,0 +1,24 @@
+Três jeitos de medir um texto
+
+    const texto = "ação";
+    texto.length                            // 4
+    new TextEncoder().encode(texto).length  // 6
+
+    "ação".len()                            // 6, no Rust
+    "ação".chars().count()                  // 4, no Rust
+
+O JavaScript guarda textos em UTF-16 e o Rust em UTF-8. O TextEncoder e o
+TextDecoder são a ponte entre os dois.
+
+Com um emoji fica pior: ele tem length 2 no JavaScript, 4 bytes em UTF-8 e é
+uma letra só para quem lê.
+
+Este erro é traiçoeiro porque passa em todos os testes em inglês. Só aparece
+quando alguém digita o próprio nome com acento. E, além de cortar o texto, a
+versão errada escreve mais bytes do que reservou, por cima do que estiver
+depois.
+
+Regra que evita o problema: transforme em bytes primeiro e, dali em diante,
+só use o tamanho dos bytes.
+
+Onde se erra: consertar só um dos dois lugares.

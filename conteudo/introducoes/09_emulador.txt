@@ -1,0 +1,20 @@
+Projeto: um emulador de videogame
+
+O CHIP-8 é uma máquina inventada em 1977 para facilitar a vida de quem fazia
+jogos. Ela nunca existiu em um chip: era um programa que fingia ser um
+computador. O WebAssembly é a mesma ideia, uns 40 anos depois.
+
+- 4096 bytes de memória e 16 registradores, que são variáveis de um byte
+- tela de 64 por 32 pontos, aceso ou apagado
+- 16 teclas, dois contadores de tempo e umas 35 instruções
+
+Você vai programar essa máquina em Rust, uma peça por exercício. No fim, um
+jogo de quebrar tijolos roda dentro dela, no navegador.
+
+Cada instrução tem 4 algarismos em hexadecimal, a contagem que vai de 0 a F.
+Na 6A2F, o 6 diz o que fazer: guardar um número. O A diz em qual registrador,
+o VA. O 2F é o número. Ao descrever as instruções, usa-se 6XNN: X é um
+registrador, e NN, um número.
+
+Como na cobrinha, cada arquivo já traz as peças anteriores prontas. Procure o
+TODO.

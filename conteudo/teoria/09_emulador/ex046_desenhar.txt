@@ -1,0 +1,27 @@
+Desenhar apagando
+
+Uma figura no CHIP-8 é escrita em bits, e dá para vê-la com um pouco de
+esforço:
+
+    F0    1 1 1 1 . . . .
+    90    1 . . 1 . . . .
+    90    1 . . 1 . . . .
+    F0    1 1 1 1 . . . .
+
+Desenhar é inverter, e não acender. Por isso, desenhar a mesma figura duas
+vezes no mesmo lugar a apaga: é o ^ voltando ao começo, como no exercício
+42. Para mover algo, o jogo desenha em cima do antigo e depois no lugar
+novo.
+
+É daí que vem o piscar dos jogos daquela época: por um instante, a figura
+não está em lugar nenhum.
+
+O VF responde de graça a pergunta mais importante de um jogo: a bola bateu
+em alguma coisa? Se algum ponto que era para acender já estava aceso, sim.
+
+O que passa da borda não é desenhado. Mas se a posição inicial já estiver
+fora, ela dá a volta: é o que faz o resto da divisão, com %, no começo da
+função.
+
+Onde se erra: pôr zero no VF quando não há batida, dentro do laço. Um ponto
+sem batida apagaria o aviso de outro. O zero vem uma vez só, antes de tudo.

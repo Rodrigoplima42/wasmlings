@@ -1,0 +1,8 @@
+Faça a conta com um exemplo: na linha 2, já passaram 2 linhas inteiras de 10
+casas. Depois, é só andar $x casas.
+~
+A largura é uma global, então ela vai para a pilha com
+global.get $largura.
+~
+No lugar do i32.const 0: local.get $y, global.get $largura, i32.mul,
+local.get $x e i32.add.

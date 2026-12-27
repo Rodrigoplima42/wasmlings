@@ -1,0 +1,24 @@
+O truque do número sem sinal
+
+O tabuleiro tem quatro paredes, então seriam quatro comparações: menor que
+zero e grande demais, para $x e para $y. Bastam duas, por causa de como os
+números negativos são guardados:
+
+    ;; os mesmos 32 bits
+    ;; com sinal:   -1
+    ;; sem sinal:   4294967295
+
+Para o i32.ge_u, -1 é maior do que qualquer largura. Quem sai pela esquerda
+cai na mesma conta de quem sai pela direita. Esse truque aparece em muito
+código que precisa ser rápido.
+
+A ordem do passo também importa. O corpo envelhece antes de a batida ser
+conferida, e por isso a cabeça pode entrar na casa que o rabo acabou de
+deixar.
+
+No navegador, o JavaScript só faz três coisas: chama andar várias vezes por
+segundo, chama virar quando você aperta uma seta e pinta a memória do
+módulo. As regras do jogo são todas suas, em WebAssembly.
+
+Onde se erra: conferir a parede depois de calcular a casa. Fora do
+tabuleiro, a conta ainda dá um endereço, só que de outra linha.

@@ -1,0 +1,24 @@
+Janelas que ficam velhas
+
+Uma Uint8Array não tem os bytes. Ela é uma janela para um buffer. Quando a
+memória cresce, o módulo passa a ter outro buffer, e o antigo é esvaziado:
+
+    const antes = modulo.memory.buffer;
+    modulo.reservar(50_000_000);
+    console.log(antes.byteLength);                // 0
+    console.log(antes === modulo.memory.buffer);  // false
+
+Os endereços não mudam. O que estava no 1000 continua no 1000, só que visto
+pelo buffer novo.
+
+Este é um dos erros mais comuns de quem usa WebAssembly, porque só acontece
+às vezes. Com poucos dados, a memória não cresce, e tudo parece certo. E
+qualquer chamada pode fazê-la crescer, até uma que não fala de memória.
+
+A regra: nunca guarde a janela. Crie uma nova sempre que for usar, logo
+antes de ler ou escrever. É barato, porque nada é copiado.
+
+    const memoria = () => new Uint8Array(modulo.memory.buffer);
+
+Onde se erra: criar a janela, chamar uma função do módulo e só então usar.
+A ordem certa é chamar, criar e usar.

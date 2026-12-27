@@ -1,0 +1,11 @@
+Cada algarismo em hexadecimal são 4 bits. O x pula dois algarismos, por isso
+empurra 8. O y pula um só.
+~
+Para ficar com dois algarismos, use & 0xFF; com três, & 0xFFF. Nesses dois
+não é preciso empurrar nada, porque eles já estão no fim.
+~
+O y é usize, como o x. O nn é um byte, então termina com as u8.
+~
+y: usize::from(instrucao >> 4 & 0xF)
+nn: (instrucao & 0xFF) as u8
+nnn: instrucao & 0xFFF

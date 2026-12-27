@@ -1,0 +1,23 @@
+Duas dimensões em uma fila
+
+Toda tela, foto ou planilha é guardada assim, uma linha depois da outra. A
+conta é sempre a mesma:
+
+    endereço = linha * largura + coluna
+
+    ;; um tabuleiro de 4 colunas
+    ;; linha 0:   0  1  2  3
+    ;; linha 1:   4  5  6  7
+    ;; linha 2:   8  9 10 11
+
+A altura não entra na conta. Ela só diz quando parar.
+
+Aqui, cada casa é um byte, então a posição já é o endereço. Se cada casa
+fosse um i32, faltaria multiplicar por 4 no fim, como no exercício 11.
+
+Uma global também pode vir de fora, como as funções. O módulo não sabe o
+tamanho do tabuleiro antes de ser carregado, e o mesmo .wasm serve para um
+jogo pequeno, como o deste teste, ou para um maior, no navegador.
+
+Onde se erra: multiplicar pela altura. Em um tabuleiro quadrado dá certo por
+acaso, e o erro só aparece quando ele deixa de ser quadrado.

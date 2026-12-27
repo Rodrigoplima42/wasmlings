@@ -1,0 +1,6 @@
+A função não precisa de nenhuma linha dentro. O que muda é o tipo do
+parâmetro.
+~
+Troque o empréstimo pelo mesmo tipo que a função abrir devolve.
+~
+A linha fica: pub extern "C" fn soltar(_foto: Box<Foto>) {}

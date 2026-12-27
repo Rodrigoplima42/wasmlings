@@ -1,0 +1,6 @@
+O modelo está no começo do arquivo. Só muda o nome da função.
+~
+São quatro linhas: o atributo com "js", a abertura do bloco, a função com
+ponto e vírgula no fim e a chave que fecha.
+~
+A linha de dentro é: safe fn mostrar(numero: i32);

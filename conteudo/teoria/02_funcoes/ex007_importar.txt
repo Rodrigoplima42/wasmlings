@@ -1,0 +1,24 @@
+A caixa fechada
+
+Um módulo WebAssembly nasce sem poder fazer nada fora dele. Não há instrução
+para mostrar um texto, abrir um arquivo ou acessar a internet. Tudo o que
+ele alcança é o que recebeu na hora de ser carregado:
+
+    const importa = {
+      js: { avisar: (n) => console.log(n) },
+    };
+    await WebAssembly.instantiate(bytes, importa);
+
+    (import "js" "avisar" (func $avisar (param i32)))
+
+Os dois nomes entre aspas precisam bater com os do JavaScript: primeiro o
+grupo, depois o que está dentro dele. Se faltar algo, o módulo nem é
+carregado.
+
+É por isso que dá para rodar um .wasm de um desconhecido com muito menos
+medo do que um programa comum. Basta olhar o que ele pede.
+
+Além de funções, dá para importar números, memória e tabelas. A cobrinha vai
+receber assim o tamanho do tabuleiro.
+
+Onde se erra: pôr o import depois das funções. Ele vem sempre antes.

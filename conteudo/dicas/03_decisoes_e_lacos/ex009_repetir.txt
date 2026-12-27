@@ -1,0 +1,7 @@
+O br_if já pula quando o valor é diferente de zero. Então não é preciso
+comparar nada: o próprio $n serve de condição.
+~
+São duas linhas, dentro do loop: uma põe $n na pilha, a outra é o br_if com
+o nome do loop.
+~
+As linhas são: local.get $n e br_if $volta

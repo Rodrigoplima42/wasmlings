@@ -1,0 +1,11 @@
+Cada uma precisa de mais de uma linha, então depois da seta vem um bloco
+entre chaves. As instruções 8XY6 e 8XYE, já prontas, mostram a forma.
+~
+Para a soma: let (soma, passou) = self.v[x].overflowing_add(self.v[y]);
+Depois guarde soma em VX e u8::from(passou) em VF, que é self.v[0xF].
+~
+Na subtração o sinal é ao contrário: VF é 1 quando não faltou. Use
+u8::from(!faltou).
+~
+A 8XY7 é igual à 8XY5, mas começa com self.v[y].overflowing_sub(self.v[x]).
+O resultado continua indo para VX.

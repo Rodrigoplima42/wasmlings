@@ -1,0 +1,19 @@
+O que é WebAssembly
+
+Por muito tempo, o navegador só rodava JavaScript. O WebAssembly, ou Wasm,
+é a segunda língua que ele aprendeu: um arquivo .wasm, já perto do que a
+máquina entende, que pode nascer de Rust, C, C++ e várias outras linguagens.
+
+    Rust, C, C++...  →  programa.wasm  →  navegador, Node, servidor
+
+- É rápido em conta pesada, como imagem, vídeo e jogo.
+- O mesmo arquivo roda em qualquer sistema.
+- Fica em uma caixa fechada: só mexe no que você entregar a ele.
+
+Ele não substitui o JavaScript. Os dois trabalham juntos: um cuida da página
+e chama o outro para a parte pesada. O Figma, o Google Earth e o Photoshop
+da web funcionam assim.
+
+Aqui você começa pelo WAT, o WebAssembly escrito em texto, para ver como ele
+é por dentro. Depois vem o Rust, que é como se costuma fazer no trabalho.
+Não precisa saber nada de WebAssembly para começar.

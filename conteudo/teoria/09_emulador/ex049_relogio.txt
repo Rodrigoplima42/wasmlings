@@ -1,0 +1,26 @@
+Esperar sem dormir
+
+Um jogo precisa andar na mesma velocidade em qualquer computador. O do
+CHIP-8 faz assim:
+
+    F015    // relógio = V0
+    F107    // V1 = relógio
+    3100    // chegou a zero?
+    ....    // se não, volta e pergunta de novo
+
+O relógio não depende da velocidade da máquina. Se ela for duas vezes mais
+rápida, o jogo só pergunta mais vezes.
+
+Um segundo dividido em 60 não foi escolhido à toa. As TVs da época trocavam
+de imagem 60 vezes por segundo, e muitas telas de hoje também.
+
+Como não existe sorte de verdade em um computador, a CXNN usa uma conta que
+embaralha o número anterior. O resultado parece sorteado, mas a mesma
+semente dá sempre a mesma sequência. O JavaScript escolhe a primeira, com
+semear.
+
+O & nn no fim da CXNN corta o sorteio. Com nn igual a 7, por exemplo, só
+saem números de 0 a 7.
+
+Onde se erra: diminuir com -= 1 sem olhar. O contador parado em zero viraria
+255, e o som nunca mais pararia.

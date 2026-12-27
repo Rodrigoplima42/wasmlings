@@ -1,0 +1,24 @@
+Bytes e itens
+
+O tamanho de uma lista pode ser contado em bytes ou em itens, e cada lugar
+usa um:
+
+    vec![0.0; quantos]                   // itens
+    from_raw_parts(inicio, quantos)      // itens
+    new Float64Array(buffer, inicio)     // inicio em bytes!
+
+Um f64 ocupa 8 bytes. Se a conta trocar bytes por itens, o Rust lê oito
+vezes mais do que devia, e o resultado é lixo.
+
+Há mais um detalhe: um f64 precisa começar em um endereço múltiplo de 8.
+Como o espaço foi reservado com uma lista de f64, o Rust já cuidou disso. Se
+fosse reservado como bytes, a Float64Array poderia se recusar a ser criada.
+
+Depois do from_raw_parts, tudo volta a ser Rust comum e seguro: for, iter,
+sort, o que você quiser. O pedaço unsafe é só a porta de entrada.
+
+O -2.5 do teste está ali de propósito. Começar a procura com zero, e não com
+o primeiro da lista, daria zero para uma lista só de negativos.
+
+Onde se erra: mandar uma lista vazia. O numeros[0] não existe e vira um
+pânico.

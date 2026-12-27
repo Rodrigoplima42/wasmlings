@@ -1,0 +1,24 @@
+O vai-um
+
+Ao somar no papel, quando uma coluna passa de 9, vai um para a próxima. O VF
+é esse "vai um". Com ele, dá para somar números maiores do que um byte,
+usando dois registradores:
+
+    8014    // soma as partes de baixo, e VF avisa se passou
+    81F4    // soma o que passou na parte de cima
+
+Os jogos usam mais a subtração, para comparar: depois de VX - VY, o VF diz
+se VX era maior ou igual.
+
+O seu processador tem a mesma coisa. No Assembly comum, chama-se carry, e
+fica em um registrador só de sinais.
+
+O WebAssembly não tem. Foi uma escolha: sinais escondidos dificultam a
+tradução para processadores diferentes. Quem precisa compara os números,
+como o Rust faz dentro do overflowing_add.
+
+O VF é escrito por último porque X também pode ser F. Nesse caso, o sinal
+ganha do resultado.
+
+Onde se erra: trocar o sinal da subtração. No CHIP-8, 1 quer dizer que deu
+certo.

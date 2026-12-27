@@ -1,0 +1,24 @@
+Perguntar ou ser avisado
+
+O navegador avisa: quando uma tecla é apertada, ele chama uma função sua. O
+CHIP-8 pergunta: a cada volta do laço, o jogo olha se a tecla está apertada.
+
+A lista de teclas liga os dois mundos. O aviso do navegador escreve nela, e
+a pergunta do jogo lê:
+
+    addEventListener("keydown", () => modulo.tecla(chip, 6, true));
+    addEventListener("keyup", () => modulo.tecla(chip, 6, false));
+
+Quase todo jogo funciona assim, até os de hoje. É por isso que dá para andar
+segurando a tecla, sem depender da velocidade com que o teclado repete.
+
+A FX0A deveria parar a máquina até alguém apertar algo. Mas um módulo
+WebAssembly não pode ficar parado esperando, porque a página inteira
+travaria. O truque é voltar o pc: a máquina faz a mesma instrução de novo no
+próximo passo, até haver uma tecla.
+
+As teclas originais formavam um quadrado de 4 por 4, com 1, 2, 3 e C na
+primeira linha.
+
+Onde se erra: ler o x como se fosse a tecla. O x diz em qual registrador
+está o número dela.

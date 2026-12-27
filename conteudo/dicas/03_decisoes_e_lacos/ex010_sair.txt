@@ -1,0 +1,6 @@
+O br_if tira um valor da pilha para decidir, e não há nada lá. Ponha a
+resposta de uma comparação.
+~
+Para saber se dois números são iguais, ponha os dois na pilha e use i32.eq.
+~
+As linhas são: local.get $n, i32.const 1 e i32.eq

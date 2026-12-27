@@ -1,0 +1,8 @@
+O from_be_bytes recebe uma lista com os dois bytes, e o da esquerda vem
+primeiro. Eles estão em self.memoria, em posicao e em posicao + 1.
+~
+Guarde o resultado em uma variável, porque ainda falta mudar o pc antes de
+devolvê-lo.
+~
+let instrucao = u16::from_be_bytes([self.memoria[posicao],
+self.memoria[posicao + 1]]); self.pc += 2; instrucao

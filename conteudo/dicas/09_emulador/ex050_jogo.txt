@@ -1,0 +1,7 @@
+É um for que repete uma quantidade de vezes, sem usar o número da volta. Em
+Rust, escreve-se for _ in 0..PASSOS_POR_QUADRO
+~
+A função passo recebe o chip. Dentro de quadro, ele já é um &mut, então
+basta passar chip.
+~
+for _ in 0..PASSOS_POR_QUADRO { passo(chip); } chip.tique();

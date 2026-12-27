@@ -1,0 +1,7 @@
+O i32.add precisa encontrar dois valores na pilha. Conte quantos foram
+postos antes dele.
+~
+O $a já vai para a pilha com local.get $a. O $b precisa da mesma coisa, em
+uma linha antes do i32.add.
+~
+A linha que falta é: local.get $b

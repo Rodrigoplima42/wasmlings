@@ -1,0 +1,8 @@
+A conta está certa, mas o resultado vai direto para quem chamou. Antes, ele
+precisa passar pela global.
+~
+Ponha global.set $senha depois da soma. Como isso tira o valor da pilha,
+leia a global de novo para ter o que devolver.
+~
+No fim da função: global.set $senha e global.get $senha. Lá em cima, a
+global fica (global $senha (mut i32) (i32.const 100)).

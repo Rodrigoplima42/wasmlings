@@ -1,0 +1,8 @@
+A coluna do ponto é coluna + dx, e a linha é linha + dy. A conta é a linha
+vezes LARGURA, mais a coluna.
+~
+A conferência da batida vem antes de inverter. Depois, o ponto já mudou.
+~
+let ponto = (linha + dy) * LARGURA + coluna + dx;
+if self.tela[ponto] == 1 { self.v[0xF] = 1; }
+self.tela[ponto] ^= 1;

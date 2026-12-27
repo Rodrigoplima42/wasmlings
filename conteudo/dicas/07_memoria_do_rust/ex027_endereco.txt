@@ -1,0 +1,6 @@
+O parâmetro contador é usado como qualquer outro struct: o ponto chega ao
+campo dele.
+~
+O campo se chama valor, e o quanto é o segundo parâmetro. Use +=
+~
+A linha é: contador.valor += quanto;

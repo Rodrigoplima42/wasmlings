@@ -1,0 +1,7 @@
+O modelo está no começo do arquivo. Só mudam os dois lugares em que está
+escrito "nome": o que vai entre aspas e o que tem $.
+~
+A função recebe um número inteiro e não devolve nada, então tem um
+(param i32) e nenhum result.
+~
+A linha é: (import "js" "mostrar" (func $mostrar (param i32)))

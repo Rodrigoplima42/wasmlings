@@ -1,0 +1,21 @@
+Texto é endereço e tamanho
+
+Dentro do Rust, um &str já é isso: um endereço e um tamanho, guardados
+juntos. Como uma função só devolve um número para o JavaScript, aqui são
+duas funções, uma para cada parte.
+
+    fn as_ptr()   // onde começa
+    fn len()      // quantos bytes, e não quantas letras
+
+O tipo *const u8 é um ponteiro cru: um endereço sem nenhuma garantia. Pegar
+um não é perigoso. O perigo é ler o que há nele, e aqui quem lê é o
+JavaScript.
+
+O texto sempre esteve na memória do módulo. A frase fica em uma parte fixa
+dela, escrita quando o módulo é carregado, igual ao data do WAT.
+
+O TextDecoder copia os bytes para um texto do JavaScript. Depois disso, o
+que acontecer com a memória do módulo não muda mais o texto.
+
+Onde se erra: criar a Uint8Array sem o começo e o tamanho. Ela mostra a
+memória inteira, com mais de um milhão de bytes.

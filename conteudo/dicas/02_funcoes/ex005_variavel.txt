@@ -1,0 +1,7 @@
+A soma fica parada na pilha, e a variável $soma continua valendo zero. Falta
+passar o valor de um lugar para o outro.
+~
+É uma linha só, no lugar do TODO. A instrução é a que guarda, com set, e não
+a que lê, com get.
+~
+A linha é: local.set $soma

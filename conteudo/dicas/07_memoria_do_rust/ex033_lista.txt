@@ -1,0 +1,8 @@
+Comece com o primeiro número em uma variável com let mut e percorra a lista
+com for, trocando a variável quando achar um maior.
+~
+O for em uma lista emprestada dá referências. Escreva for &numero in numeros
+para já ter o valor.
+~
+let mut maior = numeros[0]; for &numero in numeros { if numero > maior
+{ maior = numero; } } maior

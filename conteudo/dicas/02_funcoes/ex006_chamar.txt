@@ -1,0 +1,8 @@
+O $a já está na pilha. Um call $quadrado logo depois troca o $a pelo
+quadrado dele.
+~
+Enquanto você calcula o quadrado de $b, o de $a fica esperando embaixo, na
+pilha. No fim, os dois estão lá, prontos para a soma.
+~
+A ordem é: local.get $a, call $quadrado, local.get $b, call $quadrado,
+f64.add e f64.sqrt.

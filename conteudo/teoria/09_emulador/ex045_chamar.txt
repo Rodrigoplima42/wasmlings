@@ -1,0 +1,22 @@
+A pilha de chamadas
+
+Uma função pode chamar outra, que chama outra. A última a começar é a
+primeira a terminar, e por isso os endereços de volta ficam em uma pilha:
+
+    principal chama A:    pilha: 202
+    A chama B:            pilha: 202 30A
+    B volta:              pilha: 202
+    A volta:              pilha: vazia
+
+É daí que vem o nome do erro "stack overflow", a pilha que transborda: uma
+função que chama a si mesma sem parar enche a pilha de endereços.
+
+O CHIP-8 original só tinha espaço para uns 12. Com um Vec, o seu emulador
+não tem esse limite, e nenhum jogo se incomoda.
+
+No Assembly comum, essa pilha fica na mesma memória dos dados, e um programa
+com defeito pode escrever por cima de um endereço de volta. Muitas invasões
+começam assim. No WebAssembly ela fica escondida, e o programa não alcança.
+
+Onde se erra: trocar o pc antes de guardá-lo. A função voltaria para o
+próprio começo e nunca terminaria.

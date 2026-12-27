@@ -1,0 +1,27 @@
+Onde o tempo vai embora
+
+É comum alguém passar uma conta para WebAssembly e ela ficar mais lenta. O
+motivo quase sempre é este:
+
+    // lento: um milhão de idas e voltas
+    for (let i = 0; i < lista.length; i++) {
+      lista[i] = modulo.dobro(lista[i]);
+    }
+
+    // rápido: uma ida, com o endereço da lista
+    modulo.dobrar(inicio, lista.length);
+
+A chamada em si é rápida. O problema é que, a cada uma, o navegador perde a
+chance de otimizar o laço inteiro. Com tudo do lado de lá, o compilador pode
+até fazer vários números por instrução.
+
+A outra parte do custo é copiar os dados para a memória do módulo. Por isso
+o WebAssembly compensa quando há muita conta para pouco dado, como em um
+filtro de foto, um som ou um jogo. Para uma soma simples, o JavaScript
+sozinho já é ótimo.
+
+E a regra de sempre: meça antes de trocar. O console.time mostra quanto cada
+versão leva.
+
+Onde se erra: esquecer o _mut. Uma lista que veio do from_raw_parts comum é
+só para ler.

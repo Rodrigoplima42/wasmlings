@@ -1,0 +1,6 @@
+Troque os colchetes por get: PRECOS.get(codigo) não derruba nada, mas
+devolve um Option, e não o preço.
+~
+Um match resolve: Some(preco) devolve *preco, e None devolve -1.0.
+~
+Em uma linha: PRECOS.get(codigo).copied().unwrap_or(-1.0)

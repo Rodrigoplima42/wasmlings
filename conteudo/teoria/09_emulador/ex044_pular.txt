@@ -1,0 +1,23 @@
+Um laço sem palavra para laço
+
+O primeiro programa do teste, lido em voz alta:
+
+    200: 6000    // V0 = 0
+    202: 7001    // V0 = V0 + 1
+    204: 3005    // V0 é 5? então pula a próxima
+    206: 1202    // volta para 202
+    208: 6109    // V1 = 9
+
+É assim que o Assembly de verdade faz todos os ifs e laços: comparar e
+saltar. O salto pode ir para qualquer endereço, até para o meio de um dado,
+e aí a máquina tenta executar um desenho como se fosse uma instrução.
+
+Compare com o exercício 9. O WebAssembly também salta, mas só para o começo
+ou o fim de um bloco que esteja em volta. Perde-se liberdade e ganha-se a
+certeza de que o programa nunca sai do trilho.
+
+Pular a próxima é só somar 2 ao pc, porque ele já apontava para ela desde a
+busca.
+
+Onde se erra: na 1NNN, somar nnn ao pc. O endereço é absoluto, contado do
+começo da memória.

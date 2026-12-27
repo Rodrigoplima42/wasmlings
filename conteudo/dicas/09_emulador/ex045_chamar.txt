@@ -1,0 +1,8 @@
+Na 2NNN são duas ações, então use um bloco entre chaves. Primeiro anote o
+pc, só depois troque-o.
+~
+Na 00EE, o primeiro algarismo é 0 e os dois últimos são EE. A linha começa
+com (0x0, _, 0xEE) =>
+~
+(0x2, ..) => { self.pilha.push(self.pc); self.pc = nnn; }
+(0x0, _, 0xEE) => self.pc = self.pilha.pop().expect("nada para voltar"),

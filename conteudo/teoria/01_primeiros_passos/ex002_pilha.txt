@@ -1,0 +1,27 @@
+A pilha
+
+Em quase toda linguagem você escreve 4 * 5. No WebAssembly, primeiro vêm os
+valores e depois a operação:
+
+    (func (export "area") (param $base i32) (param $altura i32) (result i32)
+      local.get $base       ;; pilha: 4
+      local.get $altura     ;; pilha: 4 5
+      i32.mul               ;; pilha: 20
+    )
+
+O i32.mul não diz o que vai multiplicar. Ele sempre pega os dois valores de
+cima da pilha, e o resultado fica no lugar deles.
+
+Não há return: o que sobra na pilha no fim é o que a função devolve. Por
+isso tem de sobrar exatamente o que o result promete, nem mais nem menos.
+
+Essa conferência é feita antes de o programa rodar. O wat2wasm sabe o que
+cada instrução tira e põe, segue a pilha linha por linha e recusa o módulo
+se a conta não fecha. O navegador faz a mesma conferência quando recebe um
+.wasm da internet.
+
+Os parâmetros têm nome com $, mas o nome é só para você. No .wasm ficam
+apenas os números de ordem: 0, 1, 2... Aperte b para ver.
+
+Onde se erra: escrever só $a. O nome sozinho não faz nada. É o local.get que
+põe o valor na pilha.

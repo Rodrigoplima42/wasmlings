@@ -1,0 +1,9 @@
+A 7XNN é parecida com a 6XNN: só o primeiro algarismo decide, então a linha
+começa com (0x7, ..) =>
+~
+As outras três começam com (0x8, 0x1, _), (0x8, 0x2, _) e (0x8, 0x3, _). O
+Rust tem |=, &= e ^=.
+~
+(0x7, ..) => self.v[x] = self.v[x].wrapping_add(nn),
+(0x8, 0x1, _) => self.v[x] |= self.v[y],
+E o mesmo com &= e ^= para as outras duas.

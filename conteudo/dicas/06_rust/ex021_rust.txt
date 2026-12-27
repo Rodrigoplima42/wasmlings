@@ -1,0 +1,5 @@
+A conta está certa. Falta só a linha que faz o papel do (export "soma") do
+WAT.
+~
+Copie o atributo que está na explicação e ponha-o logo acima de
+pub extern "C" fn soma.
