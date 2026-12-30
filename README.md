@@ -31,6 +31,8 @@ e um emulador de CHIP-8, com um jogo de quebrar tijolos dentro.
 | 35 a 38 | Erros, pânico, velocidade e um filtro de foto |
 | 39 a 50 | **Projeto: o emulador**, em Rust |
 
+**Para ler ou imprimir:** a teoria deste curso também está em uma [apostila em PDF](https://github.com/Rodrigoplima42/buglings-curse/blob/main/pdf/apostila-webassembly.pdf), com desenhos. A numeração é a mesma dos exercícios.
+
 ## O que instalar
 
 - Node.js 22 ou mais novo
